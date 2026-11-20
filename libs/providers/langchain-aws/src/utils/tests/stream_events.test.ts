@@ -162,7 +162,7 @@ describe("convertBedrockConverseStream", () => {
     });
   });
 
-  test.each(["malformed_model_output", "malformed_tool_use"])(
+  test.each(["malformed_model_output", "malformed_tool_use"] as const)(
     "maps %s stop reason to error",
     async (stopReason) => {
       const events = await collectEvents([{ messageStop: { stopReason } }]);
